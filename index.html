@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Kit Heróis da Fé: mais de 100 atividades bíblicas em PDF para imprimir, organizadas por Davi, Moisés, Ester, Daniel e Noé. Alfabetização e Palavra de Deus ao mesmo tempo, longe das telas." />
+    <link rel="icon" href="data:," />
+    <title>Kit Heróis da Fé — 100 Atividades Bíblicas para Imprimir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#ffffff;
+        --bg-alt:#eef4fa;
+        --bg-warm:#fdf3df;
+        --surface:#ffffff;
+        --ink:#17304d;
+        --ink-soft:#43597a;
+        --navy:#16324f;
+        --navy-deep:#0f2439;
+        --gold:#d98e04;
+        --gold-bright:#f2b234;
+        --teal:#0e7c6b;
+        --green:#1e9e4a;
+        --green-dark:#157347;
+        --line:#d7e2ee;
+        --danger:#c2410c;
+        --radius:18px;
+        --shadow:0 10px 30px rgba(22,50,79,.12);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1a29;
+          --bg-alt:#122539;
+          --bg-warm:#2a2113;
+          --surface:#152a42;
+          --ink:#eaf2fa;
+          --ink-soft:#b3c4da;
+          --navy:#0a1826;
+          --navy-deep:#060f18;
+          --line:#2b435f;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{
+        margin:0;
+        font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        line-height:1.6;
+        font-size:17px;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1,h2,h3,.display{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.18;margin:0}
+      p{margin:0}
+      img{max-width:100%;display:block}
+      button,[role="button"],summary{ min-height:2.75rem; }
+      .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+      section{padding:56px 0}
+      .section-alt{background:var(--bg-alt)}
+      .section-warm{background:var(--bg-warm)}
+      .section-navy{background:var(--navy);color:#eef4fb}
+      .section-navy .soft{color:#bcd0e6}
+      .kicker{
+        display:inline-block;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+        color:var(--teal);background:color-mix(in srgb, var(--teal) 12%, transparent);
+        padding:6px 14px;border-radius:999px;margin-bottom:14px;
+      }
+      .section-navy .kicker{color:var(--gold-bright);background:rgba(242,178,52,.14)}
+      h2{font-size:clamp(1.65rem,4.5vw,2.4rem);font-weight:800;margin-bottom:14px}
+      .lead{font-size:1.08rem;color:var(--ink-soft);max-width:640px}
+      .section-navy .lead{color:#bcd0e6}
+      .center{text-align:center}
+      .center .lead{margin-left:auto;margin-right:auto}
+
+      /* Barra superior */
+      .topbar{
+        background:linear-gradient(90deg,var(--navy-deep),#7c2d12 55%,var(--navy-deep));
+        color:#fff;text-align:center;
+        padding:14px 16px;font-size:1.05rem;font-weight:800;line-height:1.3;
+        position:sticky;top:0;z-index:40;
+        display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+        box-shadow:0 4px 18px rgba(0,0,0,.35);
+      }
+      .topbar strong{color:var(--gold-bright)}
+      .topbar .timer{
+        display:inline-block;background:var(--gold);color:#231a02;
+        font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.45rem;line-height:1;
+        border-radius:12px;padding:8px 18px;font-variant-numeric:tabular-nums;
+        box-shadow:0 0 0 0 rgba(242,178,52,.55);
+        animation:timerPulse 1.6s ease-out infinite;
+      }
+      @keyframes timerPulse{
+        0%{box-shadow:0 0 0 0 rgba(242,178,52,.55)}
+        70%{box-shadow:0 0 0 12px rgba(242,178,52,0)}
+        100%{box-shadow:0 0 0 0 rgba(242,178,52,0)}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .topbar .timer{animation:none}
+      }
+
+      /* Hero */
+      .hero{
+        background:linear-gradient(180deg,#cfe7f7 0%, #e8f3fc 55%, var(--bg) 100%);
+        padding:44px 0 64px;
+      }
+      @media (prefers-color-scheme: dark){
+        .hero{background:linear-gradient(180deg,#14304e 0%, #10253c 60%, var(--bg) 100%)}
+      }
+      .hero-grid{display:grid;gap:36px;align-items:center}
+      @media (min-width:900px){ .hero-grid{grid-template-columns:1.05fr .95fr} }
+      .hero h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800;margin:14px 0 16px}
+      .hero h1 .hl{color:var(--gold);white-space:nowrap}
+      .hero .sub{font-size:1.13rem;color:var(--ink-soft);margin-bottom:18px}
+      .verse{
+        border-left:4px solid var(--gold-bright);
+        background:var(--surface);border-radius:0 12px 12px 0;
+        padding:12px 16px;font-style:italic;margin-bottom:24px;box-shadow:var(--shadow);
+      }
+      .verse span{display:block;font-style:normal;font-weight:800;font-size:.85rem;color:var(--gold);margin-top:4px}
+      .hero-img{border-radius:22px;box-shadow:var(--shadow);width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+      .hero-mockup{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
+      .hero-mockup img{border-radius:14px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+      .hero-mockup figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 6px 4px;font-size:.92rem}
+      .hero-mockup figcaption strong{font-family:"Baloo 2",sans-serif;font-size:1rem;color:var(--ink)}
+      .hero-mockup figcaption span{color:var(--ink-soft);font-weight:700}
+      .hero-mockup .mockup-tag{margin-left:auto;background:var(--bg-warm);color:var(--gold);border:1px solid color-mix(in srgb, var(--gold) 35%, transparent);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 11px;white-space:nowrap}
+      .seals{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .seal{
+        display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:800;
+        background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+      }
+      .seal svg{flex:none}
+
+      /* Botões */
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        background:var(--green);color:#fff;text-decoration:none;border:none;cursor:pointer;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.12rem;
+        padding:15px 30px;border-radius:14px;min-height:56px;
+        box-shadow:0 8px 20px rgba(30,158,74,.35);
+        transition:transform .15s ease, background .15s ease;
+        text-align:center;
+      }
+      .btn:hover{background:var(--green-dark)}
+      .btn:active{transform:scale(.98)}
+      .btn.block{display:flex;width:100%}
+      .btn.gold{background:var(--gold);box-shadow:0 8px 20px rgba(217,142,4,.35);color:#231a02}
+      .btn.gold:hover{background:#bd7a03}
+      .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+      .btn.ghost:hover{border-color:var(--ink-soft);background:transparent}
+      .btn.small{font-size:1rem;padding:11px 22px;min-height:48px}
+      .microcopy{font-size:.86rem;color:var(--ink-soft);margin-top:10px;text-align:center}
+      .price-note{font-size:.9rem;color:var(--ink-soft)}
+      .price-note s{color:var(--danger)}
+
+      /* Dor */
+      .pain-list{display:grid;gap:14px;max-width:760px;margin:28px auto 0;text-align:left}
+      .pain-item{
+        display:flex;gap:14px;align-items:flex-start;background:var(--surface);
+        border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+      }
+      .pain-item .x{
+        flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+        background:#fde8e0;color:var(--danger);font-weight:800;font-family:"Baloo 2",sans-serif;
+      }
+      @media (prefers-color-scheme: dark){ .pain-item .x{background:#3d2013} }
+      .relief{
+        max-width:760px;margin:26px auto 0;background:var(--surface);border:2px dashed var(--gold-bright);
+        border-radius:var(--radius);padding:22px 24px;text-align:left;
+      }
+      .relief strong{color:var(--gold)}
+
+      /* Benefícios */
+      .grid{display:grid;gap:16px}
+      @media (min-width:700px){ .grid.c2{grid-template-columns:1fr 1fr} .grid.c3{grid-template-columns:repeat(3,1fr)} }
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;box-shadow:0 4px 14px rgba(22,50,79,.05);
+      }
+      .card h3{font-size:1.18rem;margin-bottom:8px}
+      .card p{color:var(--ink-soft);font-size:.98rem}
+      .icon-badge{
+        width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;
+        background:var(--bg-warm);color:var(--gold);
+      }
+      .section-alt .icon-badge{background:#fff}
+      @media (prefers-color-scheme: dark){ .section-alt .icon-badge{background:var(--surface)} }
+
+      /* Heróis */
+      .heroes{display:grid;gap:16px;margin-top:30px}
+      @media (min-width:640px){ .heroes{grid-template-columns:repeat(2,1fr)} }
+      @media (min-width:980px){ .heroes{grid-template-columns:repeat(3,1fr)} }
+      .hero-card{border-top:6px solid var(--gold-bright)}
+      .hero-card .virtue{
+        display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+        color:var(--teal);margin-bottom:6px;
+      }
+      .hero-card ul{margin:10px 0 0;padding-left:20px;color:var(--ink-soft);font-size:.96rem}
+      .hero-card ul li{margin-bottom:4px}
+      .hero-card .count{font-weight:800;color:var(--gold);font-size:.9rem;margin-top:12px;display:block}
+
+      /* Prévia / incluído */
+      .split{display:grid;gap:34px;align-items:center;grid-template-columns:minmax(0,1fr)}
+      .split>*{min-width:0}
+      @media (min-width:900px){ .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+      .split img{border-radius:22px;box-shadow:var(--shadow);width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+
+      /* Carrossel do entregável — esteira automática contínua, sem precisar passar manualmente */
+      .carousel{
+        position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+        background:var(--navy-deep);width:100%;max-width:100%;
+      }
+      .carousel-track{
+        display:flex;width:max-content;will-change:transform;
+        animation:carouselScroll 74s linear infinite;
+      }
+      .carousel-set{display:flex;gap:14px;padding:14px 7px 14px 14px}
+      .carousel-set.clone{padding:14px 14px 14px 7px}
+      @keyframes carouselScroll{
+        from{transform:translateX(0)}
+        to{transform:translateX(-50%)}
+      }
+      .carousel-slide{
+        flex:0 0 min(76vw,300px);width:min(76vw,300px);margin:0;
+        background:var(--navy);border-radius:14px;overflow:hidden;
+        display:flex;flex-direction:column;
+      }
+      .carousel-slide img{width:100%;height:auto;aspect-ratio:1240/1754;object-fit:cover;border-radius:0;box-shadow:none;background:#fff}
+      .carousel-slide figcaption{
+        color:#eaf2fa;font-weight:700;font-size:.9rem;text-align:center;line-height:1.4;
+        padding:10px 12px 12px;flex:1;display:flex;align-items:center;justify-content:center;
+      }
+      .carousel-slide figcaption span{color:var(--gold-bright);font-family:"Baloo 2",sans-serif}
+      @media (prefers-reduced-motion: reduce){
+        .carousel-track{animation:none}
+        .carousel{overflow-x:auto}
+      }
+      .check-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+      .check-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+      .check-list .ck{
+        flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+        display:grid;place-items:center;margin-top:2px;
+      }
+      .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+      .type-chip{
+        background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+        padding:8px 15px;font-weight:700;font-size:.92rem;
+      }
+
+      /* Capacidades */
+      .caps{display:grid;gap:14px;margin-top:28px}
+      @media (min-width:700px){ .caps{grid-template-columns:repeat(4,1fr)} }
+      .cap{text-align:center;padding:22px 14px}
+      .cap .num{
+        font-family:"Baloo 2",sans-serif;font-size:1.9rem;font-weight:800;color:var(--gold);display:block;
+      }
+      .cap h3{font-size:1.02rem;margin:6px 0 4px}
+      .cap p{font-size:.9rem}
+
+      /* Para quem é */
+      .who{display:grid;gap:14px;margin-top:28px}
+      @media (min-width:700px){ .who{grid-template-columns:repeat(2,1fr)} }
+      @media (min-width:980px){ .who{grid-template-columns:repeat(4,1fr)} }
+      .who .card{text-align:center}
+      .who .icon-badge{margin-left:auto;margin-right:auto}
+
+      /* Como funciona */
+      .steps{display:grid;gap:16px;margin-top:30px;counter-reset:step}
+      @media (min-width:800px){ .steps{grid-template-columns:repeat(3,1fr)} }
+      .step{text-align:center;position:relative}
+      .step .n{
+        width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;
+        font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.4rem;
+        display:grid;place-items:center;margin:0 auto 14px;
+      }
+      .section-navy .step .n{background:var(--gold);color:#231a02}
+
+      /* Bônus */
+      .bonus-card{border:2px solid var(--gold-bright);position:relative}
+      .bonus-tag{
+        position:absolute;top:-13px;left:20px;background:var(--gold);color:#231a02;
+        font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.82rem;
+        padding:3px 12px;border-radius:999px;
+      }
+      .bonus-card .free{font-weight:800;color:var(--teal)}
+      .bonus-card .free s{color:var(--ink-soft);font-weight:600}
+
+      /* Preços */
+      .plans{display:grid;gap:20px;margin-top:34px;align-items:stretch}
+      @media (min-width:860px){ .plans{grid-template-columns:1fr 1.15fr} }
+      .plan{display:flex;flex-direction:column}
+      .plan .plan-name{font-family:"Baloo 2",sans-serif;font-size:1.3rem;font-weight:800}
+      .plan .plan-desc{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+      .plan ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:.97rem}
+      .plan ul li{display:flex;gap:10px;align-items:flex-start}
+      .plan ul li.off{color:var(--ink-soft);opacity:.75}
+      .plan .spacer{flex:1}
+      .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+      .price-old{font-size:1.05rem;color:var(--danger);text-decoration:line-through;font-weight:700}
+      .price-now{font-family:"Baloo 2",sans-serif;font-size:2.5rem;font-weight:800;color:var(--ink);line-height:1}
+      .plan.featured{border:3px solid var(--gold-bright);box-shadow:var(--shadow);position:relative}
+      .featured-tag{
+        position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
+        background:var(--gold);color:#231a02;font-family:"Baloo 2",sans-serif;font-weight:700;
+        padding:5px 18px;border-radius:999px;font-size:.95rem;
+      }
+      .off-badge{
+        display:inline-block;background:#fde8e0;color:var(--danger);font-weight:800;font-size:.85rem;
+        border-radius:8px;padding:2px 10px;
+      }
+      @media (prefers-color-scheme: dark){ .off-badge{background:#3d2013} }
+      .bumps{max-width:820px;margin:30px auto 0}
+      .bump{
+        display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px dashed var(--gold);
+        border-radius:14px;padding:14px 18px;margin-top:12px;text-align:left;
+      }
+      .bump .bump-price{
+        margin-left:auto;flex:none;text-align:right;font-weight:800;color:var(--teal);white-space:nowrap;
+      }
+      .bump .bump-price s{display:block;color:var(--ink-soft);font-weight:600;font-size:.85rem}
+      .secure-row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:26px;font-size:.9rem;font-weight:700;color:var(--ink-soft)}
+      .secure-row span{display:inline-flex;align-items:center;gap:7px}
+
+      /* Garantia */
+      .guarantee{display:grid;gap:28px;align-items:center;max-width:860px;margin:0 auto}
+      @media (min-width:800px){ .guarantee{grid-template-columns:190px 1fr} }
+      .seal-big{
+        width:180px;height:180px;border-radius:50%;margin:0 auto;
+        background:radial-gradient(circle at 35% 30%, #ffd97a, var(--gold) 70%);
+        color:#231a02;display:grid;place-items:center;text-align:center;
+        font-family:"Baloo 2",sans-serif;font-weight:800;padding:20px;
+        box-shadow:var(--shadow);border:4px dashed rgba(35,26,2,.35);
+      }
+      .seal-big .d{font-size:2.6rem;line-height:1;display:block}
+
+      /* FAQ */
+      .faq{max-width:780px;margin:28px auto 0;display:grid;gap:12px;text-align:left}
+      details.faq-item{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;
+      }
+      details.faq-item summary{
+        cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.05rem;
+        padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
+      }
+      details.faq-item summary::-webkit-details-marker{display:none}
+      details.faq-item summary::after{content:"+";font-size:1.5rem;color:var(--gold);flex:none;line-height:1}
+      details.faq-item[open ] summary::after{content:"–"}
+      details.faq-item p{padding:0 0 16px;color:var(--ink-soft)}
+
+      /* Modal downsell */
+      .modal-backdrop{
+        position:fixed;inset:0;background:rgba(9,22,38,.66);z-index:80;
+        display:none;align-items:center;justify-content:center;padding:18px;
+      }
+      .modal-backdrop.open{display:flex}
+      .modal{
+        background:var(--surface);color:var(--ink);border-radius:22px;max-width:480px;width:100%;
+        padding:30px 26px;text-align:center;box-shadow:var(--shadow);position:relative;
+        max-height:calc(100dvh - 36px);overflow:auto;
+      }
+      .modal .wait{
+        display:inline-block;background:#fde8e0;color:var(--danger);font-weight:800;font-size:.85rem;
+        border-radius:999px;padding:4px 14px;margin-bottom:12px;letter-spacing:.03em;
+      }
+      @media (prefers-color-scheme: dark){ .modal .wait{background:#3d2013} }
+      .modal h3{font-size:1.55rem;margin-bottom:10px}
+      .modal .modal-price{margin:16px 0 4px}
+      .modal .modal-price .price-now{color:var(--teal)}
+      .modal .close-x{
+        position:absolute;top:8px;right:8px;background:transparent;border:none;cursor:pointer;
+        width:44px;height:44px;font-size:1.4rem;color:var(--ink-soft);border-radius:50%;
+      }
+      .modal .decline{
+        display:inline-block;margin-top:14px;color:var(--ink-soft);font-weight:700;font-size:.95rem;
+        text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:none;
+        font-family:inherit;padding:10px;
+      }
+
+      /* Barra fixa */
+      .sticky-bar{
+        position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);
+        color:#fff;padding:10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25);
+      }
+      .sticky-bar.show{display:flex}
+      .sticky-bar .sb-price{font-family:"Baloo 2",sans-serif;line-height:1.15}
+      .sticky-bar .sb-price s{display:block;font-size:.8rem;color:#f0a35e;font-family:"Nunito",sans-serif;font-weight:700}
+      .sticky-bar .sb-price strong{font-size:1.3rem}
+      .sticky-bar .btn{margin-left:auto;padding:12px 20px;min-height:48px;font-size:1rem;flex:none}
+
+      /* Toast */
+      .toast{
+        position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:90;
+        background:var(--navy-deep);color:#fff;padding:13px 20px;border-radius:12px;
+        font-weight:700;font-size:.95rem;max-width:min(92vw,480px);text-align:center;
+        box-shadow:var(--shadow);display:none;
+      }
+      .toast.show{display:block}
+
+      footer{background:var(--navy-deep);color:#9db4cc;padding:38px 0 110px;font-size:.9rem}
+      footer .wrap{display:grid;gap:10px;text-align:center}
+      footer strong{color:#e8f0f8}
+      @media (min-width:860px){ footer{padding-bottom:38px} }
+      /* Pop-up de captura de leads — Desafio 7 Dias de Oração em Família */
+      .lead-overlay{position:fixed;inset:0;z-index:90;background:rgba(9,22,38,.72);display:none;align-items:center;justify-content:center;padding:18px}
+      .lead-overlay.aberto{display:flex}
+      .lead-popup{position:relative;background:var(--surface);color:var(--ink);border-radius:22px;max-width:440px;width:100%;padding:34px 28px 28px;box-shadow:var(--shadow);border-top:6px solid var(--gold);text-align:center;max-height:90vh;overflow-y:auto}
+      .lead-popup h3{font-size:1.6rem;margin-bottom:8px}
+      .lead-popup h3 span{color:var(--gold)}
+      .lead-popup .lead-sub{font-size:.95rem;color:var(--ink-soft);margin-bottom:16px}
+      .lead-popup .lead-lista{text-align:left;font-size:.92rem;color:var(--ink-soft);margin:0 0 20px 18px}
+      .lead-popup .lead-lista li{margin-bottom:6px}
+      .lead-fechar{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:var(--surface);color:var(--navy);font-size:20px;font-weight:800;line-height:1;cursor:pointer}
+      .lead-fechar:hover{background:var(--navy);color:#fff}
+      .lead-popup label{display:block;text-align:left;font-size:.9rem;font-weight:700;color:var(--navy);margin:0 0 4px}
+      .lead-popup input[type="text"],.lead-popup input[type="email"]{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:10px;font-size:16px;margin-bottom:14px;background:var(--surface);color:var(--ink)}
+      .lead-popup input:focus{outline:none;border-color:var(--teal)}
+      .lead-lgpd{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.82rem;color:var(--ink-soft);margin:2px 0 16px;cursor:pointer}
+      .lead-lgpd input{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--teal)}
+      .lead-popup .btn{width:100%}
+      .lead-priv{font-size:.78rem;color:var(--ink-soft);margin-top:12px}
+      .lead-recusa{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--ink-soft);background:none;border:none;cursor:pointer;text-decoration:underline}
+      .lead-erro{display:none;background:#fdecea;color:var(--danger);border:1px solid #f5c6c2;border-radius:8px;padding:10px 12px;font-size:.9rem;margin-bottom:14px;text-align:left}
+      .lead-erro.visivel{display:block}
+      .lead-msg{display:none;font-size:1rem;line-height:1.5;padding:8px 0}
+      .lead-msg.visivel{display:block}
+      .lead-msg.aviso{color:#664d03;background:#fff3cd;border:2px dashed var(--gold);border-radius:10px;padding:16px}
+      .lead-msg.ok{color:var(--green-dark)}
+      .lead-msg.ok b{font-size:1.25rem}
+    </style>
+  </head>
+  <body>
+
+    <div class="topbar">
+      <span>⚡ Oferta de lançamento — <strong>só hoje!</strong> Termina em</span>
+      <span class="timer" id="countdown" aria-label="Tempo restante da oferta">14:59</span>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">Kit Heróis da Fé • PDF para imprimir</span>
+          <h1>Seu filho passa horas no celular? Transforme esse tempo em aventuras com os <span class="hl">Heróis da Fé</span></h1>
+          <p class="sub">Mais de <strong>100 atividades bíblicas em PDF</strong> para imprimir, organizadas por Davi, Moisés, Ester, Daniel e Noé — alfabetização e Palavra de Deus ao mesmo tempo, no ritmo do seu filho e longe das telas.</p>
+          <div class="verse">
+            “Ensina a criança no caminho em que deve andar, e, ainda quando for velho, não se desviará dele.”
+            <span>Provérbios 22:6</span>
+          </div>
+          <a class="btn block" href="#precos">Quero o Kit Heróis da Fé →</a>
+          <div class="seals">
+            <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7c6b" stroke-width="3"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#0e7c6b" stroke="none"/></svg> Acesso imediato</span>
+            <span class="seal">♾️ Acesso vitalício</span>
+            <span class="seal">💳 Pagamento único</span>
+            <span class="seal">🖨️ Baixou, imprimiu, pronto</span>
+          </div>
+        </div>
+        <div>
+          <figure class="hero-mockup">
+            <img src="img/imagem-01.webp" alt="Mockup do Kit Heróis da Fé: livro em pé com a capa dos cinco heróis — Davi, Moisés, Ester, Daniel e Noé — sobre uma pilha de livros, ao lado de uma folha para colorir da arca de Noé, um labirinto impresso e lápis de cor" width="1920" height="1280" />
+            <figcaption>
+              <strong>Kit Heróis da Fé</strong>
+              <span>100+ atividades em PDF para imprimir</span>
+              <span class="mockup-tag">É só baixar e imprimir</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <!-- A DOR -->
+    <section>
+      <div class="wrap center">
+        <span class="kicker">Você reconhece isso?</span>
+        <h2>O problema não é a tela. É o que ela está ocupando.</h2>
+        <p class="lead" style="margin:0 auto">Muita mãe cristã pensa que “no tempo certo” o filho vai aprender a ler e conhecer a Palavra. Até perceber, aos poucos, que algo está se perdendo:</p>
+        <div class="pain-list">
+          <div class="pain-item"><span class="x">✕</span><p>A criança passa <strong>horas grudada no celular ou no tablet</strong> e nada prende a atenção dela como os vídeos e os jogos.</p></div>
+          <div class="pain-item"><span class="x">✕</span><p>Ela vai <strong>perdendo o interesse pelas histórias bíblicas</strong> e já não quer ir para a escolinha da igreja.</p></div>
+          <div class="pain-item"><span class="x">✕</span><p>Você sente que está <strong>perdendo momentos preciosos</strong> com seu filho — e ele, os anos mais importantes da formação dele.</p></div>
+          <div class="pain-item"><span class="x">✕</span><p>E o mais doloroso: ele vai crescendo <strong>sem firmeza espiritual e sem amor pela Palavra</strong>, ainda tão pequeno.</p></div>
+        </div>
+        <div class="relief">
+          <p><strong>E você não tem culpa disso.</strong> Ninguém te ensinou como tornar esse aprendizado leve, divertido e fundamentado na Palavra, respeitando o tempo e o ritmo do seu filho. Sem o estímulo certo na fase certa — atividades que unem alfabetização e princípios bíblicos — o processo fica mais lento, cansativo e frustrante para a criança e para você. É exatamente esse estímulo que o Kit Heróis da Fé entrega, pronto para imprimir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="section-alt">
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Por que funciona</span>
+          <h2>Alfabetizar e ensinar a Palavra. Ao mesmo tempo.</h2>
+          <p class="lead" style="margin:0 auto">O jeito mais leve e divertido de apresentar os heróis da Bíblia enquanto seu filho desenvolve as habilidades da alfabetização.</p>
+        </div>
+        <div class="grid c2" style="margin-top:30px">
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <h3>Ajuda na alfabetização</h3>
+            <p>Letras, sílabas, palavras e leitura aparecem dentro das histórias que a criança ama — aprender vira consequência da brincadeira.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+            <h3>Desenvolve foco e raciocínio</h3>
+            <p>Labirintos, caça-palavras, sequências e desafios treinam atenção, concentração e pensamento lógico em cada página.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <h3>Reforço escolar leve e divertido</h3>
+            <p>As tarefas da escola deixam de ser uma briga: a criança pratica em casa o mesmo conteúdo, mas com os personagens da Bíblia.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
+            <h3>Reduz o tempo nas telas</h3>
+            <p>Papel, lápis de cor e uma boa história: uma alternativa real e pronta para os momentos em que o celular costuma vencer.</p>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3>Aprendizado alinhado com a Bíblia e os valores cristãos</h3>
+            <p>Cada herói ensina uma virtude — coragem, obediência, fidelidade, propósito. Seu filho não decora histórias: ele vive os princípios por trás delas, em casa, no tempo dele.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS HERÓIS -->
+    <section>
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Conheça o kit por dentro</span>
+          <h2>5 heróis, mais de 100 atividades</h2>
+          <p class="lead" style="margin:0 auto">O kit é organizado por personagem: sua criança mergulha na história de cada herói e, página a página, aprende a virtude que ele representa.</p>
+        </div>
+        <div class="heroes">
+          <article class="card hero-card">
+            <span class="virtue">Coragem</span>
+            <h3>🪨 Davi, o pastorzinho valente</h3>
+            <ul>
+              <li>Colorir Davi, as ovelhas e as 5 pedrinhas</li>
+              <li>Labirinto: ajude Davi a chegar ao vale</li>
+              <li>Ligue os pontos do gigante Golias</li>
+              <li>Perguntas sobre a história + versículo</li>
+            </ul>
+            <span class="count">20 atividades</span>
+          </article>
+          <article class="card hero-card">
+            <span class="virtue">Libertação e obediência</span>
+            <h3>🌊 Moisés e o Mar Vermelho</h3>
+            <ul>
+              <li>Colorir a travessia do Mar Vermelho</li>
+              <li>Caça-palavras do Êxodo</li>
+              <li>Complete os Dez Mandamentos</li>
+              <li>Sequência da história em quadrinhos</li>
+            </ul>
+            <span class="count">20 atividades</span>
+          </article>
+          <article class="card hero-card">
+            <span class="virtue">Propósito e coragem</span>
+            <h3>👑 Ester, a rainha corajosa</h3>
+            <ul>
+              <li>Colorir a rainha Ester e o palácio</li>
+              <li>Encontre as diferenças no banquete</li>
+              <li>Palavras da história para completar</li>
+              <li>Devocional: “fui criada para este tempo”</li>
+            </ul>
+            <span class="count">20 atividades</span>
+          </article>
+          <article class="card hero-card">
+            <span class="virtue">Fidelidade</span>
+            <h3>🦁 Daniel na cova dos leões</h3>
+            <ul>
+              <li>Colorir Daniel orando e os leões</li>
+              <li>Labirinto da cova dos leões</li>
+              <li>Os amigos na fornalha: ligue e conte</li>
+              <li>Perguntas + versículo para memorizar</li>
+            </ul>
+            <span class="count">20 atividades</span>
+          </article>
+          <article class="card hero-card">
+            <span class="virtue">Obediência e aliança</span>
+            <h3>🕊️ Noé e a grande arca</h3>
+            <ul>
+              <li>Colorir a arca e os animais de dois em dois</li>
+              <li>Conte e ligue os animais</li>
+              <li>Caça-palavras da aliança e do arco-íris</li>
+              <li>Desenhe a pomba e o ramo de oliveira</li>
+            </ul>
+            <span class="count">20 atividades</span>
+          </article>
+          <article class="card hero-card" style="display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center">
+            <span class="virtue">E muito mais</span>
+            <h3>Versículos, devocionais e desafios em todas as coleções</h3>
+            <p>Cada herói fecha com um devocional guiado para fazer em família e um cartão de versículo para memorizar.</p>
+            <span class="count">100+ atividades no total</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÉVIA DO MATERIAL -->
+    <section class="section-alt">
+      <div class="wrap split">
+        <div>
+          <span class="kicker">Prévia do material</span>
+          <h2>É baixar, imprimir e brincar aprendendo</h2>
+          <p class="lead">Arquivos em PDF, ilustrados e prontos para imprimir quantas vezes quiser — em casa ou na escolinha. Versões pensadas para cada fase, dos primeiros traçados aos desafios de leitura.</p>
+          <ul class="check-list">
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> Mais de 100 atividades ilustradas em PDF</li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> Organizadas por herói e por nível de dificuldade</li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> Imprima e reimprima quantas vezes precisar</li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> Para usar em casa, na igreja e na sala de aula</li>
+          </ul>
+          <div class="types">
+            <span class="type-chip">🎨 Colorir</span>
+            <span class="type-chip">🌀 Labirintos</span>
+            <span class="type-chip">🔎 Caça-palavras</span>
+            <span class="type-chip">✏️ Ligue os pontos</span>
+            <span class="type-chip">📖 Histórias e perguntas</span>
+            <span class="type-chip">🙏 Devocionais</span>
+            <span class="type-chip">💛 Versículos para memorizar</span>
+          </div>
+        </div>
+        <div>
+          <!-- CARROSSEL DO ENTREGÁVEL: esteira automática contínua com 14 páginas reais do PDF final do kit (arquivos pagina-*.webp em assets/). A segunda metade da esteira repete as páginas para o giro não ter fim. Sem controles visíveis: rola sozinho, sempre. -->
+          <div class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Páginas reais do Kit Heróis da Fé em PDF, rolando automaticamente">
+            <div class="carousel-track" id="carousel-track">
+              <div class="carousel-set">
+                <figure class="carousel-slide">
+                  <img src="img/imagem-02.webp" alt="Capa real do Kit Heróis da Fé em PDF: os cinco heróis reunidos — Noé, Moisés, Davi, Daniel e Ester" width="1240" height="1754" />
+                  <figcaption><span>Capa do kit</span> — os 5 heróis da fé reunidos</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-03.webp" alt="Página real do PDF: abertura do capítulo de Noé, com ilustração colorida de Noé construindo a arca e os animais entrando de dois em dois" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>História ilustrada</span> — Noé construindo a arca</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-04.webp" alt="Página real do PDF: labirinto 'Leve Noé até a Arca', atividade 2 do kit" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Labirinto</span> — Leve Noé até a Arca</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-05.webp" alt="Página real do PDF: atividade 'Conte e escreva' de Noé, contando pombas grandes e pequenas, atividade 7 do kit" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Conte e escreva</span> — as pombas de Noé</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-06.webp" alt="Página real do PDF: abertura do capítulo de Moisés, com ilustração colorida de Moisés de cajado erguido abrindo o Mar Vermelho" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>História ilustrada</span> — Moisés abre o Mar Vermelho</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-07.webp" alt="Página real do PDF: labirinto 'Leve Moisés até o outro lado do Mar Vermelho', com Moisés desenhado na largada e o povo na chegada" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Labirinto</span> — Moisés e o Mar Vermelho</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-08.webp" alt="Página real do PDF: abertura do capítulo de Davi, com ilustração colorida do pastorzinho Davi com as ovelhas, a harpa e o riacho" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>História ilustrada</span> — Davi, o pastorzinho</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-09.webp" alt="Página real do PDF, atividade 'Para colorir: a história de Davi': Davi enfrentando Golias em traço preto e branco detalhado" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Para colorir</span> — Davi, o pastorzinho valente</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-10.webp" alt="Página real do PDF: abertura do capítulo de Daniel, com ilustração colorida de Daniel orando na cova, o anjo e os leões" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>História ilustrada</span> — Daniel na cova dos leões</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-11.webp" alt="Página real do PDF: caça-palavras da história de Daniel, com a grade de letras e as palavras da história em etiquetas coloridas, atividade 64 do kit" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Caça-palavras</span> — Daniel e os leões</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-12.webp" alt="Página real do PDF: abertura do capítulo de Ester, com ilustração colorida da rainha Ester diante do rei no palácio" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>História ilustrada</span> — Ester diante do rei</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-13.webp" alt="Página real do PDF: atividade 'Encontre as diferenças' da rainha Ester no palácio, com as diferenças já circuladas" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Encontre as diferenças</span> — Ester no palácio</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-14.webp" alt="Página real do PDF: Bônus 1, Devocional em Família, com os devocionais de Noé e de Moisés, pergunta para conversar e oração" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>Bônus 1</span> — Devocional em Família</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="img/imagem-15.webp" alt="Última página real do PDF: o Certificado Herói da Fé com os cinco heróis, seguido do gabarito resumido das atividades" width="1240" height="1754" loading="lazy" />
+                  <figcaption><span>No final do kit</span> — Certificado Herói da Fé</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-set clone" aria-hidden="true">
+                <figure class="carousel-slide"><img src="img/imagem-02.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Capa do kit</span> — os 5 heróis da fé reunidos</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-03.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>História ilustrada</span> — Noé construindo a arca</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-04.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Labirinto</span> — Leve Noé até a Arca</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-05.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Conte e escreva</span> — as pombas de Noé</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-06.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>História ilustrada</span> — Moisés abre o Mar Vermelho</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-07.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Labirinto</span> — Moisés e o Mar Vermelho</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-08.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>História ilustrada</span> — Davi, o pastorzinho</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-09.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Para colorir</span> — Davi, o pastorzinho valente</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-10.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>História ilustrada</span> — Daniel na cova dos leões</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-11.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Caça-palavras</span> — Daniel e os leões</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-12.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>História ilustrada</span> — Ester diante do rei</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-13.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Encontre as diferenças</span> — Ester no palácio</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-14.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>Bônus 1</span> — Devocional em Família</figcaption></figure>
+                <figure class="carousel-slide"><img src="img/imagem-15.webp" alt="" width="1240" height="1754" loading="lazy" /><figcaption><span>No final do kit</span> — Certificado Herói da Fé</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O QUE DESENVOLVE -->
+    <section>
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Muito além da brincadeira</span>
+          <h2>O que seu filho desenvolve com o kit</h2>
+        </div>
+        <div class="caps">
+          <div class="card cap"><span class="num">01</span><h3>Coordenação motora</h3><p>Traçados, recorte, pintura e ligue-os-pontos que preparam a mãozinha para escrever.</p></div>
+          <div class="card cap"><span class="num">02</span><h3>Capacidade cognitiva</h3><p>Foco, memória, raciocínio lógico e resolução de problemas em desafios progressivos.</p></div>
+          <div class="card cap"><span class="num">03</span><h3>Relações socioafetivas</h3><p>Virtudes vividas nas histórias: coragem, obediência, fidelidade, generosidade e fé.</p></div>
+          <div class="card cap"><span class="num">04</span><h3>Capacidade linguística</h3><p>Letras, sílabas, palavras e leitura — a base da alfabetização dentro das histórias bíblicas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É + FAMÍLIA -->
+    <section class="section-warm">
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Para quem é</span>
+          <h2>Feito para a sua família — e para quem ensina crianças</h2>
+        </div>
+        <div class="who">
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3>Pais e responsáveis</h3>
+            <p>De crianças de 2 a 14 anos, em especial na fase de alfabetização.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 7v4"/><path d="M10 9h4"/></svg></div>
+            <h3>Igrejas e ministérios infantis</h3>
+            <p>Material pronto para a escolinha dominical e cultos infantis.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg></div>
+            <h3>Professores e educadores cristãos</h3>
+            <p>Reforço e atividades complementares alinhadas à fé para a sala de aula.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+            <h3>Crianças de 2 a 14 anos</h3>
+            <p>Níveis diferentes de dificuldade: cada idade encontra o desafio certo.</p>
+          </div>
+        </div>
+        <div class="split" style="margin-top:44px">
+          <div>
+            <img src="img/imagem-16.webp" alt="Ilustração de uma família reunida à mesa em casa fazendo as atividades bíblicas com as crianças" width="1920" height="1280" loading="lazy" />
+          </div>
+          <div>
+            <h2 style="font-size:clamp(1.5rem,4vw,2rem)">Momentos que a tela não entrega</h2>
+            <p class="lead">A mesa de casa, lápis de cor espalhados e uma história da Bíblia aberta. É nesse cenário simples que a criança cria memória afetiva com a Palavra — e com você. O kit foi pensado para caber nesses momentos: sem preparo, sem improviso, sem precisar pesquisar atividade na internet toda vez.</p>
+            <a class="btn small" href="#precos" style="margin-top:20px">Começar hoje →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section-navy">
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Como funciona</span>
+          <h2>Em menos de 5 minutos, a primeira atividade está na mesa</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>Chega no seu e-mail</h3>
+            <p class="soft">Logo após a confirmação do pagamento, você recebe o acesso com todos os arquivos em PDF.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>Você imprime</h3>
+            <p class="soft">Escolha o herói e a atividade do dia e imprima em qualquer impressora, quantas vezes quiser.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>É para sempre</h3>
+            <p class="soft">Acesso vitalício, sem mensalidade. Guarde os arquivos e use com cada filho, turma ou escolinha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÔNUS -->
+    <section>
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Bônus do plano completo</span>
+          <h2>Quem leva o kit completo ainda recebe 3 bônus em PDF</h2>
+          <p class="lead" style="margin:0 auto">Para transformar a atividade em hábito: devocional em família, versículos decorados e uma rotina cristã visível na parede.</p>
+        </div>
+        <div class="grid c3" style="margin-top:40px">
+          <div class="card bonus-card">
+            <span class="bonus-tag">BÔNUS 1</span>
+            <h3>🙏 Devocional em Família</h3>
+            <p>10 devocionais guiados, um por semana, com leitura, conversa e oração para fazer com as crianças em poucos minutos.</p>
+            <p class="free" style="margin-top:12px"><s>R$ 19,90</s> &nbsp;Grátis no plano completo</p>
+          </div>
+          <div class="card bonus-card">
+            <span class="bonus-tag">BÔNUS 2</span>
+            <h3>💛 Cartões de Versículos para Memorizar</h3>
+            <p>10 cartões ilustrados com os versículos das histórias dos heróis, para recortar, decorar e colar onde a criança vê todo dia.</p>
+            <p class="free" style="margin-top:12px"><s>R$ 14,90</s> &nbsp;Grátis no plano completo</p>
+          </div>
+          <div class="card bonus-card">
+            <span class="bonus-tag">BÔNUS 3</span>
+            <h3>🗓️ Quadro de Rotina Cristã da Semana</h3>
+            <p>10 quadros de rotina para montar a semana da criança com oração, leitura, escolinha e tempo em família — sem tela.</p>
+            <p class="free" style="margin-top:12px"><s>R$ 14,90</s> &nbsp;Grátis no plano completo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREÇOS -->
+    <section class="section-alt" id="precos">
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Escolha seu plano</span>
+          <h2>Comece hoje por menos do que um lanche</h2>
+          <p class="lead" style="margin:0 auto">Pagamento único. Sem mensalidade, sem assinatura. Acesso vitalício e imediato.</p>
+        </div>
+
+        <div class="plans">
+          <!-- BÁSICO -->
+          <div class="card plan">
+            <p class="plan-name">Básico — Para começar</p>
+            <p class="plan-desc">Uma seleção inicial para conhecer o kit e tirar seu filho da tela hoje mesmo.</p>
+            <ul>
+              <li><span>✅</span> 50 atividades bíblicas em PDF para imprimir</li>
+              <li><span>✅</span> Heróis: Davi e Noé (40 atividades) + 10 de versículos e devocionais</li>
+              <li><span>✅</span> Acesso imediato e vitalício</li>
+              <li class="off"><span>✕</span> Coleções de Moisés, Ester e Daniel</li>
+              <li class="off"><span>✕</span> Os 3 bônus do plano completo</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="price-row">
+              <span class="price-now" style="font-size:2rem">R$ 9,90</span>
+            </div>
+            <p class="price-note">Pagamento único, no Pix ou cartão</p>
+            <button class="btn ghost block" type="button" id="btn-basico" style="margin-top:16px">Quero o Básico</button>
+          </div>
+
+          <!-- COMPLETO -->
+          <div class="card plan featured">
+            <span class="featured-tag">⭐ Mais escolhido</span>
+            <p class="plan-name">Completo — Kit Heróis da Fé</p>
+            <p class="plan-desc">Todas as atividades, todos os heróis e todos os bônus. O kit inteiro, para sempre.</p>
+            <ul>
+              <li><span>✅</span> <strong>Mais de 100 atividades</strong> bíblicas em PDF</li>
+              <li><span>✅</span> Os 5 heróis: Davi, Moisés, Ester, Daniel e Noé</li>
+              <li><span>✅</span> Colorir, labirintos, caça-palavras, histórias, perguntas e devocionais</li>
+              <li><span>✅</span> <strong>Bônus 1:</strong> Devocional em Família (10 devocionais)</li>
+              <li><span>✅</span> <strong>Bônus 2:</strong> Cartões de Versículos para Memorizar (10 cartões)</li>
+              <li><span>✅</span> <strong>Bônus 3:</strong> Quadro de Rotina Cristã da Semana (10 quadros)</li>
+              <li><span>✅</span> Acesso imediato e vitalício, sem mensalidade</li>
+              <li><span>✅</span> Garantia incondicional de 7 dias</li>
+            </ul>
+            <div class="spacer"></div>
+            <div class="price-row">
+              <span class="price-old">De R$ 297</span>
+              <span class="off-badge">−87% hoje</span>
+            </div>
+            <div class="price-row">
+              <span class="price-now">R$ 39,90</span>
+            </div>
+            <p class="price-note">à vista no Pix, ou em até 9x de R$ 5,31 no cartão</p>
+            <a class="btn block" href="#" data-checkout="completo" style="margin-top:16px">Quero o Kit Completo →</a>
+            <p class="microcopy">🔒 Compra segura • Acesso enviado para o seu e-mail</p>
+          </div>
+        </div>
+
+        <!-- ORDER BUMPS -->
+        <div class="bumps">
+          <p class="center" style="font-weight:800">E no checkout, se quiser, você ainda pode adicionar por um valor simbólico:</p>
+          <div class="bump">
+            <span style="font-size:1.5rem">🙏</span>
+            <div>
+              <strong>+100 Atividades de Oração para Crianças</strong>
+              <p style="color:var(--ink-soft);font-size:.93rem">Orações guiadas, desenhos e desafios para seu filho criar o hábito de orar todos os dias. Em PDF, para imprimir.</p>
+            </div>
+            <span class="bump-price"><s>R$ 19,90</s>+ R$ 4,00</span>
+          </div>
+          <div class="bump">
+            <span style="font-size:1.5rem">🌙</span>
+            <div>
+              <strong>+100 Cartas de Histórias Bíblicas para Dormir</strong>
+              <p style="color:var(--ink-soft);font-size:.93rem">Cartas curtas com histórias da Bíblia para ler antes de dormir e terminar o dia longe das telas. Em PDF, para imprimir.</p>
+            </div>
+            <span class="bump-price"><s>R$ 19,90</s>+ R$ 4,00</span>
+          </div>
+          <p class="microcopy">Os dois complementos aparecem como opção dentro do checkout — você só adiciona se quiser.</p>
+        </div>
+
+        <div class="secure-row">
+          <span>🔒 Pagamento seguro</span>
+          <span>💠 Pix, cartão e boleto</span>
+          <span>⚡ Acesso imediato</span>
+          <span>🛡️ Garantia de 7 dias</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARANTIA -->
+    <section>
+      <div class="wrap">
+        <div class="guarantee">
+          <div class="seal-big"><div><span class="d">7</span>dias de<br />garantia<br />incondicional</div></div>
+          <div>
+            <span class="kicker">Risco zero</span>
+            <h2>Sua compra está protegida por 7 dias</h2>
+            <p class="lead">Baixe o kit, imprima as primeiras atividades e veja a reação do seu filho. Se por qualquer motivo você achar que não é para a sua família, basta pedir o reembolso dentro de 7 dias e devolvemos <strong>100% do valor</strong>. Sem perguntas, sem burocracia. O risco é todo nosso.</p>
+            <a class="btn small" href="#precos" style="margin-top:20px">Garantir o meu kit →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-alt">
+      <div class="wrap center">
+        <span class="kicker">Dúvidas frequentes</span>
+        <h2>Perguntas e respostas</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Por quanto tempo tenho acesso ao kit?</summary>
+            <p>Para sempre. O acesso é vitalício: você baixa os arquivos em PDF, guarda no seu computador ou celular e usa quando e quantas vezes quiser, com cada filho, turma ou escolinha.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso pagar mensalidade?</summary>
+            <p>Não. É pagamento único — R$ 39,90 no plano completo ou R$ 9,90 no básico. Sem assinatura, sem mensalidade e sem nenhuma cobrança recorrente.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como recebo o acesso?</summary>
+            <p>Logo após a confirmação do pagamento, o acesso é enviado para o seu e-mail com todos os arquivos em PDF, prontos para baixar e imprimir. O processo leva poucos minutos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>É seguro comprar?</summary>
+            <p>Sim. O pagamento é processado por uma plataforma de pagamentos segura, com Pix, cartão e outros meios. Seus dados ficam protegidos e você ainda conta com a garantia incondicional de 7 dias.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Para qual faixa etária o kit é indicado?</summary>
+            <p>Para crianças de 2 a 14 anos. As atividades têm níveis diferentes de dificuldade — dos primeiros traçados e coloridos, para os pequenos, aos caça-palavras, perguntas e devocionais, para os maiores — e você escolhe conforme a fase e o interesse do seu filho.</p>
+          </details>
+          <details class="faq-item">
+            <summary>E se eu não gostar? Qual é a garantia?</summary>
+            <p>Você tem 7 dias de garantia incondicional. Se não ficar satisfeita(o), é só pedir o reembolso dentro do prazo e devolvemos 100% do valor pago, sem perguntas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section-navy center">
+      <div class="wrap">
+        <h2 style="max-width:720px;margin:0 auto 14px">Hoje, seu filho pode trocar 1 hora de tela por 1 aventura com Davi, Moisés, Ester, Daniel e Noé</h2>
+        <p class="lead" style="margin:0 auto 8px">Mais de 100 atividades bíblicas em PDF + 3 bônus, com acesso vitalício e garantia de 7 dias.</p>
+        <p style="margin-bottom:24px"><s style="color:#f0a35e;font-weight:700">De R$ 297</s> &nbsp;<strong style="font-family:'Baloo 2',sans-serif;font-size:1.7rem;color:var(--gold-bright)">por R$ 39,90</strong></p>
+        <a class="btn gold" href="#precos" style="font-size:1.2rem">Quero o Kit Heróis da Fé →</a>
+        <p class="microcopy" style="color:#9db4cc">Pagamento único • Acesso imediato no seu e-mail • Garantia de 7 dias</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>Kit Heróis da Fé</strong> — Material digital em PDF para imprimir. Este produto não substitui o acompanhamento da família, da igreja e dos educadores na formação da criança.</p>
+        <p>Dúvidas sobre sua compra? Fale com o suporte pelo e-mail informado na confirmação do pagamento.</p>
+        <p>© 2026 Kit Heróis da Fé. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- MODAL DOWNSELL -->
+    <!-- POP-UP DE CAPTURA DE LEADS — Desafio 7 Dias de Oração em Família -->
+    <div class="lead-overlay" id="leadOverlay" role="dialog" aria-modal="true" aria-labelledby="leadTitulo" hidden>
+      <div class="lead-popup">
+        <button type="button" class="lead-fechar" id="leadFechar" aria-label="Fechar">✕</button>
+        <h3 id="leadTitulo">Ganhe o <span>Desafio 7 Dias de Oração em Família</span></h3>
+        <p class="lead-sub">Deixe seu nome e e-mail e receba 7 cartões de oração para imprimir, grátis.</p>
+        <ul class="lead-lista">
+          <li>Uma oração por dia para fazer com seu filho</li>
+          <li>Um versículo por dia, em poucos minutos</li>
+          <li>Cards prontos para imprimir</li>
+        </ul>
+        <div class="lead-erro" id="leadErro" role="alert"></div>
+        <form id="leadForm" novalidate>
+          <label for="leadNome">Nome</label>
+          <input type="text" id="leadNome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+          <label for="leadEmail">E-mail</label>
+          <input type="email" id="leadEmail" name="email" placeholder="seu@email.com" autocomplete="email" required>
+          <label class="lead-lgpd" for="leadLgpd">
+            <input type="checkbox" id="leadLgpd" required>
+            <span>Concordo em receber e-mails com conteúdos e ofertas</span>
+          </label>
+          <button type="submit" class="btn">Quero receber grátis</button>
+          <p class="lead-priv">Seus dados não serão compartilhados. Cancele quando quiser.</p>
+        </form>
+        <button type="button" class="lead-recusa" id="leadRecusa">Não, obrigado(a)</button>
+        <div class="lead-msg" id="leadMsg"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="downsell" role="dialog" aria-modal="true" aria-labelledby="downsell-title" hidden>
+      <div class="modal">
+        <button class="close-x" type="button" id="downsell-close" aria-label="Fechar">✕</button>
+        <span class="wait">Espere! Oferta exclusiva desta página</span>
+        <h3 id="downsell-title">Leve o COMPLETO por menos!</h3>
+        <p style="color:var(--ink-soft)">Você escolheu o Básico, com 50 atividades. Só aqui, você leva o <strong>kit completo</strong> — mais de 100 atividades, os 5 heróis e os 3 bônus — por um preço que não aparece em nenhum outro lugar:</p>
+        <div class="modal-price">
+          <span class="price-old">De R$ 39,90</span>
+          <div><span class="price-now">R$ 19,90</span></div>
+          <p class="price-note"><strong style="color:var(--teal)">Você economiza R$ 20,00</strong> • Pagamento único • Acesso vitalício</p>
+        </div>
+        <a class="btn block" href="#" data-checkout="downsell">Sim, quero o COMPLETO por R$ 19,90 →</a>
+        <button class="decline" type="button" id="downsell-decline">Não, obrigado(a). Quero só o Básico por R$ 9,90</button>
+      </div>
+    </div>
+
+    <!-- BARRA FIXA MOBILE -->
+    <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+      <div class="sb-price"><s>De R$ 297</s><strong>R$ 39,90</strong></div>
+      <a class="btn" href="#precos">Quero o kit →</a>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* ============================================================
+         LIGAR O CHECKOUT AQUI:
+         Troque os "#" abaixo pelos links reais de checkout de cada
+         plano (Hotmart, Kiwify, Eduzz etc.). Nada mais precisa mudar.
+         ============================================================ */
+      var CHECKOUT_LINKS = {
+        basico:   "#",   // <- link do checkout do Básico (R$ 9,90)
+        completo: "#",   // <- link do checkout do Completo (R$ 39,90)
+        downsell: "#"    // <- link do checkout do Downsell (R$ 19,90)
+      };
+
+      var toastTimer = null;
+      function showToast(msg){
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+      }
+
+      function goCheckout(plan){
+        var url = CHECKOUT_LINKS[plan];
+        if (url && url !== "#") { window.location.href = url; return; }
+        showToast("Falta ligar o checkout deste plano: troque o link em CHECKOUT_LINKS no final do código da página.");
+      }
+
+      document.querySelectorAll('[data-checkout]').forEach(function(el){
+        el.addEventListener('click', function(ev){
+          ev.preventDefault();
+          goCheckout(el.getAttribute('data-checkout'));
+        });
+      });
+
+      /* Downsell: clicar no Básico abre a oferta do Completo por R$ 19,90 */
+      var downsell = document.getElementById('downsell');
+      function openDownsell(){
+        downsell.hidden = false;
+        requestAnimationFrame(function(){ downsell.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDownsell(){
+        downsell.classList.remove('open');
+        downsell.hidden = true;
+        document.body.style.overflow = '';
+      }
+      document.getElementById('btn-basico').addEventListener('click', openDownsell);
+      document.getElementById('downsell-close').addEventListener('click', closeDownsell);
+      downsell.addEventListener('click', function(ev){ if (ev.target === downsell) closeDownsell(); });
+      document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !downsell.hidden) closeDownsell(); });
+      document.getElementById('downsell-decline').addEventListener('click', function(){
+        closeDownsell();
+        goCheckout('basico');
+      });
+
+      /* Contagem regressiva da oferta (15 minutos, reinicia ao zerar) */
+      var total = 15 * 60;
+      var cd = document.getElementById('countdown');
+      setInterval(function(){
+        total = total > 0 ? total - 1 : 15 * 60;
+        var m = Math.floor(total / 60), s = total % 60;
+        cd.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }, 1000);
+
+      /* Carrossel do entregável: rolagem 100% automática e contínua, só com a
+         animação CSS da esteira (emenda o fim no começo). Sem botão de pausa,
+         sem selo e sem nenhuma interação — não há JS para ele. */
+
+      /* Barra fixa: aparece depois do hero */
+      var bar = document.getElementById('sticky-bar');
+      var hero = document.querySelector('.hero');
+      if ('IntersectionObserver' in window && hero) {
+        new IntersectionObserver(function(entries){
+          var past = !entries[0].isIntersecting;
+          bar.classList.toggle('show', past);
+          bar.setAttribute('aria-hidden', past ? 'false' : 'true');
+        }, { threshold: 0 }).observe(hero);
+      }
+    </script>
+    <script>
+    /* ============================================================
+       POP-UP DE CAPTURA DE LEADS — Desafio 7 Dias de Oração em Família
+       (mesmo esquema da oferta Desafio 7 Dias Desincha)
+       FERRAMENTA ESCOLHIDA: BREVO (plano grátis, 300 e-mails/dia)
+       PARA CONECTAR, cole a URL do formulário da Brevo na
+       constante LEAD_FORM_URL abaixo. Passo a passo:
+       1) Crie a conta grátis na Brevo e confirme seu e-mail.
+       2) Em Contatos, crie uma lista (ex.: "Leads Heróis da Fé").
+       3) Em Formulários de inscrição, crie um formulário com os
+          campos Nome e E-mail, ligado a essa lista.
+       4) Copie o código de incorporação (embed) do formulário e
+          pegue a URL que está no action="..." do <form> — é ela
+          que vai em LEAD_FORM_URL.
+       5) Confira os nomes dos campos no código incorporado e
+          ajuste LEAD_FORM_FIELD_NAMES abaixo se forem diferentes
+          (o padrão da Brevo é EMAIL e FIRSTNAME).
+       6) Na Brevo, crie a automação/sequência de e-mails que
+          envia o Desafio 7 Dias de Oração em Família para quem
+          entrar na lista (e-mail de boas-vindas com o brinde).
+       ENQUANTO LEAD_FORM_URL ESTIVER COM O PLACEHOLDER, nenhum
+       lead é salvo: ao enviar, o pop-up mostra o aviso
+       "Cadastro quase pronto: falta conectar o formulário de
+       e-mail" — nunca finge que o cadastro foi salvo e nunca
+       guarda o lead só no navegador do visitante.
+       ============================================================ */
+    const LEAD_FORM_URL = "COLE_AQUI_A_URL_DO_FORMULARIO";
+
+    /* Nomes dos campos do formulário da Brevo (padrão da Brevo:
+       EMAIL e FIRSTNAME). Confira no código de incorporação do
+       formulário e ajuste aqui se os nomes forem diferentes. */
+    const LEAD_FORM_FIELD_NAMES = {
+      nome: "FIRSTNAME",
+      email: "EMAIL"
+    };
+
+    (function(){
+      var overlay = document.getElementById('leadOverlay');
+      var form = document.getElementById('leadForm');
+      var erro = document.getElementById('leadErro');
+      var msg = document.getElementById('leadMsg');
+      var downsell = document.getElementById('downsell');
+      var CHAVE_SESSAO = 'herois_lead_popup_shown';
+      var jaMostrou = false;
+
+      function jaVistoNaSessao(){
+        try { return sessionStorage.getItem(CHAVE_SESSAO) === '1'; } catch(e){ return jaMostrou; }
+      }
+      function marcarVisto(){
+        jaMostrou = true;
+        try { sessionStorage.setItem(CHAVE_SESSAO, '1'); } catch(e){}
+      }
+
+      function abrir(){
+        if (jaMostrou || jaVistoNaSessao()) return;   /* no máximo 1 vez por visita */
+        if (downsell && !downsell.hidden) return;     /* nunca abre sobre o modal de downsell */
+        marcarVisto();
+        overlay.hidden = false;
+        overlay.classList.add('aberto');
+        document.body.style.overflow = 'hidden';
+        var nome = document.getElementById('leadNome');
+        if (nome) nome.focus();
+      }
+
+      function fechar(){
+        overlay.classList.remove('aberto');
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      /* Gatilho desktop: intenção de saída (mouse saindo pelo topo) */
+      var temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (temMouse) {
+        document.addEventListener('mouseleave', function(e){
+          if (e.clientY <= 8) abrir();
+        });
+      }
+
+      /* Gatilho celular (sem mouse): 25 s na página OU 50% de rolagem — o que vier primeiro */
+      if (!temMouse) {
+        var timer25s = setTimeout(abrir, 25000);
+        window.addEventListener('scroll', function(){
+          var altura = document.documentElement.scrollHeight - window.innerHeight;
+          if (altura > 0 && (window.scrollY / altura) >= 0.5) {
+            clearTimeout(timer25s);
+            abrir();
+          }
+        }, { passive: true });
+      }
+
+      /* Fechamento: botão X, "Não, obrigado(a)", clique fora do cartão e tecla Esc */
+      document.getElementById('leadFechar').addEventListener('click', fechar);
+      document.getElementById('leadRecusa').addEventListener('click', fechar);
+      overlay.addEventListener('click', function(e){ if (e.target === overlay) fechar(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('aberto')) fechar(); });
+
+      function mostrarErro(texto){
+        erro.textContent = texto;
+        erro.classList.add('visivel');
+      }
+      function mostrarMsg(texto, tipo){
+        form.style.display = 'none';
+        var recusa = document.getElementById('leadRecusa');
+        if (recusa) recusa.style.display = 'none';
+        msg.textContent = '';
+        msg.innerHTML = texto;
+        msg.className = 'lead-msg visivel ' + tipo;
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        erro.classList.remove('visivel');
+        var nome = document.getElementById('leadNome').value.trim();
+        var email = document.getElementById('leadEmail').value.trim();
+        var lgpd = document.getElementById('leadLgpd').checked;
+
+        /* Validação básica */
+        if (nome.length < 2) { mostrarErro('Informe seu nome.'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { mostrarErro('Informe um e-mail válido.'); return; }
+        if (!lgpd) { mostrarErro('Para receber o desafio, marque o consentimento (LGPD).'); return; }
+
+        /* Formulário ainda não conectado: avisar, sem fingir cadastro */
+        if (!LEAD_FORM_URL || LEAD_FORM_URL.indexOf('http') !== 0 || LEAD_FORM_URL.indexOf('COLE_AQUI') !== -1) {
+          mostrarMsg('Cadastro quase pronto: falta conectar o formulário de e-mail.', 'aviso');
+          return;
+        }
+
+        var botao = form.querySelector('button[type="submit"]');
+        botao.disabled = true;
+        botao.textContent = 'Enviando...';
+
+        /* Brevo: envio urlencoded para a URL do formulário, com os
+           nomes de campo da ferramenta (padrão Brevo: EMAIL e FIRSTNAME) */
+        var corpo = new URLSearchParams();
+        corpo.append(LEAD_FORM_FIELD_NAMES.nome || 'nome', nome);
+        corpo.append(LEAD_FORM_FIELD_NAMES.email || 'email', email);
+        fetch(LEAD_FORM_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: corpo.toString()
+        }).then(function(){
+          mostrarMsg('<b>Pronto! 🎉</b><br>Seu Desafio 7 Dias de Oração em Família vai chegar no seu e-mail.', 'ok');
+        }).catch(function(){
+          mostrarMsg('Não foi possível enviar agora. Tente novamente em instantes.', 'aviso');
+          botao.disabled = false;
+          botao.textContent = 'Quero receber grátis';
+        });
+      });
+    })();
+    </script>
+  </body>
+</html>
